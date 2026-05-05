@@ -21,7 +21,6 @@ class CalculatorApp:
 class CalculatorMenu(CalculatorApp):
     def __init__(self):
        super().__init__(first_number=0, second_number=0)
-       self.run_program()
 
     def display_menu(self):
         print("|====================|")
@@ -33,6 +32,17 @@ class CalculatorMenu(CalculatorApp):
         print("|[4]. Division       |")
         print("|[5]. Exit           |")
         print("|====================|")
+
+    def continue_program(self):
+        while True:
+            user_choice = input("Do you want to continue? [y/n]: ").lower().strip()
+            if user_choice == "y":
+                return True
+            elif user_choice == "n":
+                print("Thank you!")
+                return False
+            else:
+                print("Please enter y or n.")
 
     def get_input_numbers(self):
         try:
@@ -52,6 +62,7 @@ class CalculatorMenu(CalculatorApp):
                 if user_choice == "5":
                     print("Thank you!")
                     break
+
                 if user_choice in ["1","2","3","4"]:
                     if self.get_input_numbers():
                         if user_choice == "1":
@@ -66,40 +77,11 @@ class CalculatorMenu(CalculatorApp):
                         elif user_choice == "4":
                             user_answer = self.divide_numbers()
                             print("Your answer is: ", user_answer)
-                        else:
+
+                        if not self.continue_program():
+                            break
+                    else:
                             print("Invalid input. Please try again.")
 
             except ValueError:
                 print("Invalid input. Please try again.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
