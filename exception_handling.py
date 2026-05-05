@@ -13,9 +13,18 @@ class CalculatorApp:
        return self.first_number * self.second_number
 
    def divide_numbers(self):
-       if self.second_number == 0:
-           return"cannot divide by zero"
-       return self.first_number / self.second_number
+      try:
+          return self.first_number / self.second_number
+      except ZeroDivisionError:
+          return "You can't divide by zero"
+
+
+
+
+
+
+
+
 
 
 
