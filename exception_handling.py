@@ -20,7 +20,7 @@ class CalculatorApp:
 
 class CalculatorMenu(CalculatorApp):
     def __init__(self):
-       super().__init__(0,0)
+       super().__init__(first_number=0, second_number=0)
        self.run_program()
 
     def display_menu(self):
@@ -36,16 +36,54 @@ class CalculatorMenu(CalculatorApp):
 
     def get_input_numbers(self):
         try:
-            first_number = float(input("Enter your first number: "))
-            second_number = float(input("Enter your second number: "))
+            self.first_number = float(input("Enter your first number: "))
+            self.second_number = float(input("Enter your second number: "))
+            return True
+        except ValueError:
+            print("Invalid input. Please try again.")
+            return False
 
     def run_program(self):
         while True:
             try:
                 self.display_menu()
                 user_choice = input("Enter your choice: ")
+
                 if user_choice == "5":
                     print("Thank you!")
+                    break
+                if user_choice in ["1","2","3","4"]:
+                    if self.get_input_numbers():
+                        if user_choice == "1":
+                            user_answer = self.adding_numbers()
+                            print("Your answer is: ", user_answer)
+                        elif user_choice == "2":
+                            user_answer = self.subtracting_numbers()
+                            print("Your answer is: ", user_answer)
+                        elif user_choice == "3":
+                            user_answer = self.multiplying_numbers()
+                            print("Your answer is: ", user_answer)
+                        elif user_choice == "4":
+                            user_answer = self.divide_numbers()
+                            print("Your answer is: ", user_answer)
+                        else:
+                            print("Invalid input. Please try again.")
+
+            except ValueError:
+                print("Invalid input. Please try again.")
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
